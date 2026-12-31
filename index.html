@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vendor Invoice Approval | SAP portfolio demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17263a;font:16px/1.55 system-ui,sans-serif}
+main{max-width:720px;margin:7vh auto;padding:24px}article{background:white;border:1px solid #d5dee8;border-radius:18px;padding:clamp(22px,5vw,42px);box-shadow:0 12px 35px #24364b12}
+small{font-weight:700;color:#245da5;letter-spacing:.07em;text-transform:uppercase}h1{line-height:1.2;margin:12px 0}p{margin:10px 0 22px}
+label{display:block;font-weight:600;margin:16px 0}input,select{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #9daec0;border-radius:8px;font:inherit;background:white;color:inherit}
+button{border:0;border-radius:8px;background:#175bb1;color:white;padding:12px 20px;font:inherit;font-weight:650;cursor:pointer}
+output{display:block;margin-top:20px;background:#e9f2ff;border-radius:8px;padding:14px;min-height:52px}
+footer{font-size:14px;color:#485b70;margin-top:20px}
+</style></head><body><main><article><small>Portfolio · browser simulation</small>
+<h1>Vendor Invoice Approval</h1><p>Compare invoice and purchase order amounts.</p>
+<form id="demo"><label>Invoice amount (INR)<input name="invoice" type="number" min="0.01" step="0.01" value="10000" required></label><label>PO amount (INR)<input name="po" type="number" min="0.01" step="0.01" value="9500" required></label><button type="submit">Run scenario</button></form>
+<output id="result" aria-live="polite">Enter values and run the scenario.</output>
+</article><footer>Runs locally in your browser. This demonstration does not connect to SAP or deploy an SAP service. See the repository README for the ABAP templates and proposed integration.</footer>
+</main><script>
+function evaluate(f){const a=Math.round(Number(f.get("invoice"))*100), b=Math.round(Number(f.get("po"))*100); return a===b?"Approved — amounts match":"Manual review — amounts differ";}
+document.getElementById("demo").addEventListener("submit",function(e){e.preventDefault();document.getElementById("result").textContent=evaluate(new FormData(this));});
+</script></body></html>
