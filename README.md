@@ -1,5 +1,8 @@
 # Vendor Invoice Approval
 
+[Open interactive browser demo](https://shivendrashekharsingh.github.io/sap-vendor-invoice-approval/) · [Source repository](https://github.com/shivendrashekharsingh/sap-vendor-invoice-approval)
+
+
 An SAP portfolio reference for the following business rule. Invoice and purchase order amounts must match exactly. A mismatch moves the invoice to manual review.
 
 ## Scope
