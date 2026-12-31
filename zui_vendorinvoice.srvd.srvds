@@ -1,0 +1,4 @@
+@EndUserText.label: 'Vendor Invoice Approval service'
+define service ZUI_VendorInvoice {
+  expose ZI_VendorInvoice as VInv;
+}

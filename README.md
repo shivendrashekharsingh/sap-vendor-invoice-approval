@@ -8,17 +8,17 @@ The Python business-rule demo and tests run locally. The ABAP files are ADT sour
 
 ## Contents
 
-- `abap/` contains the table, CDS root view, behavior definition, handler and service templates.
-- `demo/domain.py` contains a dependency-free local rule simulation.
-- `tests/test_domain.py` covers representative outcomes.
-- `integration/PROCESS_AUTOMATION.md` describes the integration or UI design.
+- ABAP source files contain the table, CDS root view, behavior definition, handler and service templates.
+- `domain.py` contains a dependency-free local rule simulation.
+- `test_domain.py` covers representative outcomes.
+- `PROCESS_AUTOMATION.md` describes the integration or UI design.
 
 ## Run locally
 
 Use Python 3.10 or newer from the repository root.
 
 ```text
-python -m unittest discover -s tests -v
+python -m unittest -v test_domain
 ```
 
 ## SAP implementation path
@@ -33,4 +33,4 @@ python -m unittest discover -s tests -v
 
 Invoice and purchase order amounts must match exactly. A mismatch moves the invoice to manual review. Explain the CDS model, the action that changes status, and the local test cases. Then describe the remaining tenant-specific work honestly.
 
-See [integration/PROCESS_AUTOMATION.md](integration/PROCESS_AUTOMATION.md) for the proposed flow.
+See [PROCESS_AUTOMATION.md](PROCESS_AUTOMATION.md) for the proposed flow.

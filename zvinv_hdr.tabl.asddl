@@ -1,0 +1,13 @@
+@EndUserText.label : 'Portfolio Vendor Invoice Approval'
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zvinv_hdr {
+  key client : abap.clnt not null;
+  key id : abap.raw(16) not null;
+  purchase_order : abap.char(12);
+  invoice_cents : abap.int4;
+  po_cents : abap.int4;
+  status : abap.char(1);
+  changed_at : abap.dec(21,7);
+}

@@ -1,0 +1,32 @@
+managed implementation in class ZBP_VINV unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_VendorInvoice alias VInv
+persistent table zvinv_hdr
+  draft table zvinv_d
+lock master total etag ChangedAt
+etag master ChangedAt
+{
+  create;
+  update;
+  delete;
+  field ( numbering : managed, readonly ) InvoiceId;
+  field ( readonly ) Status, ChangedAt;
+  determination setInitial on modify { create; }
+  validation validateData on save { create; update; }
+  action approve result [1] $self;
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare { validation validateData; }
+  mapping for zvinv_hdr {
+    InvoiceId = id;
+    PurchaseOrder = purchase_order;
+    InvoiceCents = invoice_cents;
+    PoCents = po_cents;
+    Status = status;
+    ChangedAt = changed_at;
+  }
+}
